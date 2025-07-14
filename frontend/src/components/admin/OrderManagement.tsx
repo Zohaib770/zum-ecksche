@@ -234,11 +234,11 @@ const OrderManagement = () => {
         ${order.cartItem
         .map(
           (item) =>
-            `<p>${item.name} x${item.quantity} — ${item.price.toFixed(2)} €</p>`
+            `<p>${item.name} x${item.quantity} — ${item.price} €</p>`
         )
         .join("")}
         <hr />
-        <p><strong>Gesamt: ${order.price.toFixed(2)} €</strong></p>
+        <p><strong>Gesamt: ${order.price} €</strong></p>
         <p>Danke für Ihren Einkauf!</p>
       </body>
     </html>
