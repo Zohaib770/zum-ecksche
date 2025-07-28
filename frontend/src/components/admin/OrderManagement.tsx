@@ -18,11 +18,67 @@ const OrderManagement = () => {
   // const [printOrder, setPrintOrder] = useState<Order | null>(null);
   const [dateFilter, setDateFilter] = useState<'today' | 'all' | 'custom'>('today');
   const [customDate, setCustomDate] = useState<string>(format(new Date(), 'yyyy-MM-dd'));
+  const [isSoundEnabled, setIsSoundEnabled] = useState(true); // Neuer State für Sound-Switch
+  const soundIntervalRef = useRef<NodeJS.Timeout | null>(null); // Ref für das Sound-Interval
 
   // Calculate total revenue for filtered orders
   const totalRevenue = filteredOrders.reduce((sum, order) => {
     return sum + order.cartItem.reduce((orderSum, item) => orderSum + (item.price * item.quantity), 0);
   }, 0);
+
+  const playSoundWithInterval = () => {
+    // Sofort abspielen (auch wenn Sound gerade aus ist)
+    if (audioRef.current) {
+      audioRef.current.play().catch(err => {
+        console.error("Audio konnte nicht abgespielt werden:", err);
+      });
+    }
+
+    // Nur Intervall starten wenn Sound aktiviert ist
+    if (isSoundEnabled) {
+      // Vorhandenes Intervall erst bereinigen
+      if (soundIntervalRef.current) {
+        clearInterval(soundIntervalRef.current);
+      }
+
+      // Neues Intervall setzen
+      soundIntervalRef.current = setInterval(() => {
+        if (audioRef.current) {
+          audioRef.current.play().catch(err => {
+            console.error("Audio konnte nicht abgespielt werden:", err);
+          });
+        }
+      }, 5000);
+    }
+  };
+
+  // Funktion zum Stoppen des Sounds
+  const stopSound = () => {
+    if (soundIntervalRef.current) {
+      clearInterval(soundIntervalRef.current);
+      soundIntervalRef.current = null;
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  };
+
+  // Interval bereinigen bei Komponenten-Unmount
+  useEffect(() => {
+    return () => {
+      if (soundIntervalRef.current) {
+        clearInterval(soundIntervalRef.current);
+      }
+    };
+  }, []);
+
+  // Sound bei Änderung von isSoundEnabled anpassen
+  useEffect(() => {
+    if (!isSoundEnabled) {
+      stopSound();
+    }
+  }, [isSoundEnabled]);
 
   const fetchOrders = useCallback(async () => {
     setIsLoading(true);
@@ -73,11 +129,9 @@ const OrderManagement = () => {
     setOrders(prev => [newOrder, ...prev]);
     filterOrders([newOrder, ...orders], dateFilter, customDate);
 
-    if (audioRef.current) {
-      audioRef.current.play().catch(err => {
-        console.error("Audio konnte nicht abgespielt werden:", err);
-      });
-    }
+    setIsSoundEnabled(true);
+    playSoundWithInterval();
+
   };
 
   useEffect(() => {
@@ -149,6 +203,22 @@ const OrderManagement = () => {
         <div>
           <h3 className="text-lg font-semibold">Bestellverwaltung</h3>
           <p className="text-sm text-gray-500">{getFilterDescription()}</p>
+        </div>
+
+        {/* <div className="flex flex-col sm:flex-row gap-3"> */}
+        <div className="flex items-center gap-2">
+          <label className="text-sm text-gray-600">Sound:</label>
+          <button
+            onClick={() => setIsSoundEnabled(!isSoundEnabled)}
+            className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${isSoundEnabled ? 'bg-blue-600' : 'bg-gray-200'
+              }`}
+          >
+            <span
+              className={`inline-block w-4 h-4 transform transition-transform bg-white rounded-full ${isSoundEnabled ? 'translate-x-6' : 'translate-x-1'
+                }`}
+            />
+          </button>
+          <span className="text-sm">{isSoundEnabled ? 'An' : 'Aus'}</span>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
