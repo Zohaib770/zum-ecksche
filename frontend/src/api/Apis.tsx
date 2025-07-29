@@ -1,6 +1,6 @@
 import { toast } from 'react-toastify';
 import { axiosPublic, axiosPrivate } from './AxiosInstance';
-import { Category, Food, Option, Order, DeliveryZone, Extra } from '../types/Interfaces';
+import { Category, Food, Option, Order, DeliveryZone, Extra, RestaurantStatus } from '../types/Interfaces';
 
 const Apis = {
 
@@ -199,6 +199,30 @@ const Apis = {
       throw error;
     }
   },
+
+  //restaurant - status
+  fetchRestaurantStatus: async () => {
+    try {
+      const response = await axiosPublic.get('/api/fetch-resturant-status');
+      return response.data as RestaurantStatus;
+    } catch (error) {
+      console.error('Fehler beim Abrufen  des Restaurant-Status::', error);
+      throw error;
+    }
+  },
+
+  updateRestaurantStatus: async (restaurantStatus: RestaurantStatus) => {
+    try {
+      const response = await axiosPrivate.put('/api/update-resturant-status', {
+        isClosed: restaurantStatus.isClosed,
+        closureReason: restaurantStatus.closureReason
+      });
+      return response.data as RestaurantStatus;
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren des Status:', error);
+      throw new Error('Could not update restaurant status');
+    }
+  }
 
 };
 

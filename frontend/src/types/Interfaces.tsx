@@ -80,3 +80,8 @@ export interface Order {
   status: string;
   createdAt: string;
 }
+
+export interface RestaurantStatus {
+  isClosed: boolean;
+  closureReason: string;
+}

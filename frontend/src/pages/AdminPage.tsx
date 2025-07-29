@@ -3,13 +3,14 @@ import CategoryForm from '../components/admin/CategoryForm';
 import FoodForm from '../components/admin/FoodForm';
 import MenuPreview from '../components/admin/MenuPreview';
 import OrderManagement from '../components/admin/OrderManagement';
+import Setting from '../components/admin/Setting';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
 const AdminPage = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const [activeTab, setActiveTab] = useState<'category' | 'food' | 'menu' | 'orders'>('menu'); // Set 'menu' as default active tab
+    const [activeTab, setActiveTab] = useState<'category' | 'food' | 'menu' | 'orders' | 'setting'>('menu'); // Set 'menu' as default active tab
 
     useEffect(() => {
         const pathSegments = location.pathname.split('/');
@@ -23,6 +24,8 @@ const AdminPage = () => {
             setActiveTab('menu');
         } else if (['orders'].includes(currentTabFromPath)) {
             setActiveTab('orders');
+        } else if (['setting'].includes(currentTabFromPath)) {
+            setActiveTab('setting');
         } else {
             // Default to 'menu' if the path doesn't match
             setActiveTab('menu');
@@ -30,7 +33,7 @@ const AdminPage = () => {
         }
     }, [location, navigate]);
 
-    const handleTabChange = (tab: 'category' | 'food' | 'menu' | 'orders') => {
+    const handleTabChange = (tab: 'category' | 'food' | 'menu' | 'orders' | 'setting') => {
         setActiveTab(tab);
         navigate(`/admin/${tab}`, { replace: true });
     };
@@ -45,6 +48,8 @@ const AdminPage = () => {
                 return <MenuPreview />;
             case 'orders':
                 return <OrderManagement />;
+            case 'setting':
+                return <Setting />;
             default:
                 return <MenuPreview />; // Fallback to MenuPreview
         }
