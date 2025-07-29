@@ -18,7 +18,7 @@ const CheckoutForm: React.FC = () => {
   const [showPayPalModal, setShowPayPalModal] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState<DeliveryAddress>({
     street: '',
-    postalCode: '',
+    postalCode: 0,
     city: '',
     floor: '',
     comment: ''

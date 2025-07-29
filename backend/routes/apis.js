@@ -7,6 +7,7 @@ const deliveryZoneController = require('../controllers/deliveryZoneController')
 const extraController = require('../controllers/extraController')
 const orderController = require('../controllers/orderController')
 const paymentController = require('../controllers/paymentController')
+const restaurantStatusController = require('../controllers/restaurantStatusController')
 const { verifyToken } = require('../config/jwtVerify')
 
 const router = express.Router();
@@ -17,7 +18,7 @@ router.post('/login', loginUser);
 //category
 router.post('/create-category', verifyToken, categoryController.createCategory);
 router.get('/fetch-all-category', categoryController.getCategories);
-router.post('/delete-category',  verifyToken, categoryController.deleteCategory);
+router.post('/delete-category', verifyToken, categoryController.deleteCategory);
 
 //food
 router.post('/create-food', verifyToken, foodController.createFood);
@@ -43,5 +44,9 @@ router.post('/update-order-status', verifyToken, orderController.updateOrderStat
 //payments
 router.post('/paypal-create-order', paymentController.paypalCreateOrder);
 router.post('/paypal-capture-order', paymentController.paypalCaptureOrder);
+
+//Resturantstatus
+router.get('/fetch-resturant-status', restaurantStatusController.getStatus);
+router.put('/update-resturant-status', verifyToken, restaurantStatusController.updateStatus);
 
 module.exports = router;

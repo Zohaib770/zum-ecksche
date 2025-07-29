@@ -1,13 +1,31 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from 'react-router-dom';
-import { convertPriceFromCommaToDot, convertPriceFromDotToComma } from '../utils/helpFunctions';
+import { convertPriceFromDotToComma } from '../utils/helpFunctions';
 import { toast } from 'react-toastify';
+import { RestaurantStatus } from '../types/Interfaces';
+import Apis from '../api/Apis'
 
 const Cart: React.FC = () => {
   const navigate = useNavigate();
   const { items, removeFromCart } = useCart();
+  const [restaurantStatus, setRestaurantStatus] = useState<RestaurantStatus>({
+    isClosed: false,
+    closureReason: ''
+  });
+
+  useEffect(() => {
+    const fetchRestaurantStatus = async () => {
+      try {
+        const status = await Apis.fetchRestaurantStatus();
+        setRestaurantStatus(status);
+      } catch (error) {
+        console.error('Fehler beim Laden des Restaurant-Status:', error);
+      }
+    };
+    fetchRestaurantStatus();
+  }, []);
 
   const calculateTotal = (): string => {
     const total = items.reduce((sum, item) => {
@@ -20,6 +38,12 @@ const Cart: React.FC = () => {
 
   const handleGoToCheckout = () => {
     const total = parseFloat(calculateTotal());
+
+    if (restaurantStatus.isClosed) {
+      toast.error(`Wir haben im Moment geschlossen wegen ${restaurantStatus.closureReason}`);
+      return;
+    }
+
     if (total < 12) {
       toast.error('Mindestbestellwert ist 12 €');
       return;
