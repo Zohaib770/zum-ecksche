@@ -38,8 +38,8 @@ router.get('/fetch-extra', extraController.getExtra);
 
 //order
 router.post('/create-order', orderController.createOrder);
-router.get('/fetch-all-order', verifyToken, orderController.getOrders);
-router.post('/update-order-status', verifyToken, orderController.updateOrderStatus)
+router.get('/fetch-all-order', orderController.getOrders);
+router.post('/update-order-status', verifyToken, orderController.updateOrderStatus);
 
 //payments
 router.post('/paypal-create-order', paymentController.paypalCreateOrder);
