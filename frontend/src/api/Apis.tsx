@@ -110,7 +110,7 @@ const Apis = {
 
   fetchOrder: async () => {
     try {
-      const response = await axiosPrivate.get('/api/fetch-all-order');
+      const response = await axiosPublic.get('/api/fetch-all-order');
       return response.data as Order[];
     } catch (error) {
       console.error('Fehler beim Abrufen der fetch all order:', error);
