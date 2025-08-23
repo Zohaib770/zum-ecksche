@@ -17,7 +17,6 @@ const loginUser = async (req, res) => {
     const token = jwt.sign(
       { userId: user._id, email: user.email },
       process.env.JWT_SECRET,
-      { expiresIn: '1d' } // Das Token läuft nach 1 Tag ab
     );
 
     console.log("Login successful");

@@ -126,6 +126,7 @@ const OrderManagement = () => {
 
   const handleNewOrder = (newOrder: Order) => {
     toast.info(`Neue Bestellung von ${newOrder.personalDetail?.fullName}`);
+    
     setOrders(prev => [newOrder, ...prev]);
     filterOrders([newOrder, ...orders], dateFilter, customDate);
 
@@ -207,7 +208,7 @@ const OrderManagement = () => {
 
         {/* <div className="flex flex-col sm:flex-row gap-3"> */}
         <div className="flex items-center gap-2">
-          <label className="text-sm text-gray-600">Sound:</label>
+          <label className="text-sm text-gray-600">Benachrichtigungston:</label>
           <button
             onClick={() => setIsSoundEnabled(!isSoundEnabled)}
             className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${isSoundEnabled ? 'bg-blue-600' : 'bg-gray-200'

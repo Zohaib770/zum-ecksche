@@ -37,11 +37,10 @@ const Navbar = () => {
             {restaurantStatus.isClosed && (
                 <div className="bg-red-600 text-white py-2 px-4 text-center shadow-md z-50 relative">
                     <p className="text-xs sm:text-sm">
-                        Wir haben im Moment geschlossen wegen&nbsp;
+                        Bestellungen sind derzeit nicht möglich.&nbsp;
                         <span className="font-semibold text-sm sm:text-base">
                             {restaurantStatus.closureReason}
                         </span>
-                        . Bestellungen sind derzeit nicht möglich.
                     </p>
                 </div>
             )}
