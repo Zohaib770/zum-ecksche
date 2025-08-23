@@ -67,8 +67,7 @@ const sendOrderConfirmation = async (order, userEmail) => {
 
                 <div class="section">
                     <h3>Öffnungszeiten</h3>
-                    <p>Dienstag: Ruhetag</p>
-                    <p>Mo, Mi, Do: 17:00 - 23:00 Uhr</p>
+                    <p>Mo, Di, Mi, Do: 17:00 - 23:00 Uhr</p>
                     <p>Fr, Sa: 16:30 - 23:00 Uhr</p>
                     <p>So & Feiertage: 16:30 - 23:00 Uhr</p>
                 </div>
